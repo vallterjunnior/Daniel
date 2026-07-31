@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de Plano de Entrada</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Plano Caixa · Construtora · Telesil</p>
+          <h1>Calculadora dinâmica de desconto na entrada</h1>
+          <p>
+            Informe os valores do plano, aplique descontos e veja o abatimento
+            automático das parcelas de trás para frente, com totais atualizados.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel grid" aria-label="Dados do plano">
+        <label>Renda dos compradores
+          <input id="income" type="number" min="0" step="0.01" value="6250" />
+        </label>
+        <label>Valor de avaliação
+          <input id="appraisal" type="number" min="0" step="0.01" value="275000" />
+        </label>
+        <label>Valor da unidade
+          <input id="unitValue" type="number" min="0" step="0.01" value="300000" />
+        </label>
+        <label>Financiamento Caixa
+          <input id="financing" type="number" min="0" step="0.01" value="220000" />
+        </label>
+        <label>FGTS
+          <input id="fgts" type="number" min="0" step="0.01" value="0" />
+        </label>
+        <label>Ato / à vista
+          <input id="cashDown" type="number" min="0" step="0.01" value="0" />
+        </label>
+        <label>Ato parcelado - quantidade
+          <input id="actCount" type="number" min="0" step="1" value="10" />
+        </label>
+        <label>Ato parcelado - valor
+          <input id="actValue" type="number" min="0" step="0.01" value="300" />
+        </label>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>Parcelas da entrada</h2>
+          <button id="addRange" type="button">Adicionar faixa</button>
+        </div>
+        <div id="ranges" class="ranges"></div>
+      </section>
+
+      <section class="panel grid discounts" aria-label="Descontos">
+        <label>Desconto construtora
+          <input id="builderDiscount" type="number" min="0" step="0.01" value="0" />
+        </label>
+        <label>Desconto Minha Casa é Massa
+          <input id="programDiscount" type="number" min="0" step="0.01" value="0" />
+        </label>
+        <div class="hint">
+          O desconto total é aplicado primeiro nas últimas parcelas mensais,
+          depois nas anteriores e, por fim, no ato parcelado.
+        </div>
+      </section>
+
+      <section class="summary" aria-live="polite">
+        <article><span>Parcela máxima construtora</span><strong id="maxMonthly"></strong></article>
+        <article><span>Intercalada máxima</span><strong id="maxYearly"></strong></article>
+        <article><span>Chaves máxima</span><strong id="maxKeys"></strong></article>
+        <article><span>Total Caixa + cliente</span><strong id="caixaClient"></strong></article>
+        <article><span>Entrada antes do desconto</span><strong id="entryBefore"></strong></article>
+        <article><span>Desconto aplicado</span><strong id="discountApplied"></strong></article>
+        <article><span>Entrada após desconto</span><strong id="entryAfter"></strong></article>
+        <article><span>Faltando / sobra</span><strong id="missing"></strong></article>
+      </section>
+
+      <section class="panel">
+        <h2>Cronograma recalculado</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Período</th>
+                <th>Qtd.</th>
+                <th>Valor original</th>
+                <th>Valor atualizado</th>
+                <th>Total atualizado</th>
+              </tr>
+            </thead>
+            <tbody id="schedule"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
